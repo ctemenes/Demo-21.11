@@ -46,7 +46,7 @@ jobs:
   deploy-gate:
     name: Is deployment configured?
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'   # deploy only when started by hand: the demo's Azure resources have been taken down
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:
